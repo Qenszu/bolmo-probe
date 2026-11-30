@@ -1,0 +1,182 @@
+{
+  "experiment": "fp16_nan_diagnosis",
+  "model": "allenai/Bolmo-1B",
+  "env": {
+    "timestamp": "2026-11-30T11:45:01",
+    "python": "3.13.12",
+    "torch": "2.11.0+cu128",
+    "device": "cuda",
+    "transformers": "5.24.1",
+    "gpu": "Quadro RTX 3000",
+    "gpu_mem_gb": 6.44,
+    "compute_capability": "7.5",
+    "bf16_supported": true,
+    "git_commit": "6eb8620"
+  },
+  "constant_cast": {
+    "bf16": "-99840.0",
+    "fp16": "-inf",
+    "fp32": "-100000.0"
+  },
+  "fp16": {
+    "forward_finite_ssi_none": true,
+    "forward_finite_ssi_zeros": true,
+    "generate_text": "",
+    "f_gate_probe_generate_first_calls": [
+      {
+        "module": "model.local_encoder.layers.0.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -9.3359375,
+        "f_dtype": "torch.float16"
+      },
+      {
+        "module": "model.local_encoder.layers.0.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -9.3359375,
+        "f_dtype": "torch.float16"
+      },
+      {
+        "module": "model.local_decoder.layers.0.xlstm.mlstm_backend",
+        "f_has_neg_inf": true,
+        "f_min": -Infinity,
+        "f_dtype": "torch.float16"
+      },
+      {
+        "module": "model.local_decoder.layers.1.xlstm.mlstm_backend",
+        "f_has_neg_inf": true,
+        "f_min": NaN,
+        "f_dtype": "torch.float16"
+      },
+      {
+        "module": "model.local_decoder.layers.2.xlstm.mlstm_backend",
+        "f_has_neg_inf": true,
+        "f_min": NaN,
+        "f_dtype": "torch.float16"
+      },
+      {
+        "module": "model.local_decoder.layers.3.xlstm.mlstm_backend",
+        "f_has_neg_inf": true,
+        "f_min": NaN,
+        "f_dtype": "torch.float16"
+      },
+      {
+        "module": "model.local_encoder.layers.0.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -9.34375,
+        "f_dtype": "torch.float16"
+      },
+      {
+        "module": "model.local_decoder.layers.0.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -8.046875,
+        "f_dtype": "torch.float16"
+      },
+      {
+        "module": "model.local_decoder.layers.1.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": NaN,
+        "f_dtype": "torch.float16"
+      },
+      {
+        "module": "model.local_decoder.layers.2.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": NaN,
+        "f_dtype": "torch.float16"
+      },
+      {
+        "module": "model.local_decoder.layers.3.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": NaN,
+        "f_dtype": "torch.float16"
+      },
+      {
+        "module": "model.local_encoder.layers.0.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -2.001953125,
+        "f_dtype": "torch.float16"
+      }
+    ],
+    "generate_text_with_clamp_fix": "a subfield of natural language processing that focuses on the develop"
+  },
+  "bf16": {
+    "forward_finite_ssi_none": true,
+    "forward_finite_ssi_zeros": true,
+    "generate_text": "a subfield of natural language processing that focuses on the develop",
+    "f_gate_probe_generate_first_calls": [
+      {
+        "module": "model.local_encoder.layers.0.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -9.375,
+        "f_dtype": "torch.bfloat16"
+      },
+      {
+        "module": "model.local_encoder.layers.0.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -9.375,
+        "f_dtype": "torch.bfloat16"
+      },
+      {
+        "module": "model.local_decoder.layers.0.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -99840.0,
+        "f_dtype": "torch.bfloat16"
+      },
+      {
+        "module": "model.local_decoder.layers.1.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -99840.0,
+        "f_dtype": "torch.bfloat16"
+      },
+      {
+        "module": "model.local_decoder.layers.2.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -99840.0,
+        "f_dtype": "torch.bfloat16"
+      },
+      {
+        "module": "model.local_decoder.layers.3.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -99840.0,
+        "f_dtype": "torch.bfloat16"
+      },
+      {
+        "module": "model.local_encoder.layers.0.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -9.375,
+        "f_dtype": "torch.bfloat16"
+      },
+      {
+        "module": "model.local_decoder.layers.0.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -8.0625,
+        "f_dtype": "torch.bfloat16"
+      },
+      {
+        "module": "model.local_decoder.layers.1.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -15.0,
+        "f_dtype": "torch.bfloat16"
+      },
+      {
+        "module": "model.local_decoder.layers.2.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -15.0,
+        "f_dtype": "torch.bfloat16"
+      },
+      {
+        "module": "model.local_decoder.layers.3.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -15.0,
+        "f_dtype": "torch.bfloat16"
+      },
+      {
+        "module": "model.local_encoder.layers.0.xlstm.mlstm_backend",
+        "f_has_neg_inf": false,
+        "f_min": -1.5234375,
+        "f_dtype": "torch.bfloat16"
+      }
+    ],
+    "generate_text_with_clamp_fix": "a subfield of natural language processing that focuses on the develop"
+  },
+  "fix_matches_bf16": true
+}
