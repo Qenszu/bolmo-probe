@@ -4,3 +4,5 @@ accelerate
 numpy
 pandas
 matplotlib
+xlstm
+triton-windows<3.8; sys_platform == "win32"  # kernele mLSTM używają make_block_ptr, usuniętego w Triton 3.9

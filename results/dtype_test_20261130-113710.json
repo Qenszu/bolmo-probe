@@ -1,0 +1,657 @@
+{
+  "experiment": "dtype_test",
+  "model": "allenai/Bolmo-1B",
+  "env": {
+    "timestamp": "2026-11-30T11:36:17",
+    "python": "3.13.12",
+    "torch": "2.11.0+cu128",
+    "device": "cuda",
+    "transformers": "5.24.1",
+    "gpu": "Quadro RTX 3000",
+    "gpu_mem_gb": 6.44,
+    "compute_capability": "7.5",
+    "bf16_supported": true,
+    "git_commit": "881b95f"
+  },
+  "args": {
+    "device": "cuda",
+    "dtypes": [
+      "bf16",
+      "fp16"
+    ],
+    "ref_device": "cpu",
+    "no_ref": false,
+    "max_new_tokens": 50,
+    "repeats": 3
+  },
+  "prompt": "Language modeling is ",
+  "eval_texts": {
+    "en": "The quick brown fox jumps over the lazy dog. Language models predict the next symbol given the previous ones.",
+    "pl": "Zażółć gęślą jaźń. Modele językowe przewidują kolejny symbol na podstawie poprzednich.",
+    "code": "def fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n",
+    "num": "3.14159 + 2.71828 = 5.85987; 123456789 * 987654321"
+  },
+  "results": {
+    "bf16": {
+      "dtype": "bf16",
+      "device": "cuda",
+      "load_secs": 6.24,
+      "param_dtype": "torch.bfloat16",
+      "logits_vs_ref": {
+        "en": {
+          "positions": 110,
+          "finite": true,
+          "max_abs_diff": 0.2238147258758545,
+          "mean_kl": 6.240441871341318e-05,
+          "max_kl": 0.000525078154169023,
+          "top1_agreement": 1.0
+        },
+        "pl": {
+          "positions": 98,
+          "finite": true,
+          "max_abs_diff": 0.27559030055999756,
+          "mean_kl": 0.0002742851502262056,
+          "max_kl": 0.002260388806462288,
+          "top1_agreement": 0.9693877696990967
+        },
+        "code": {
+          "positions": 64,
+          "finite": true,
+          "max_abs_diff": 0.21729397773742676,
+          "mean_kl": 7.108302088454366e-05,
+          "max_kl": 0.0008530160412192345,
+          "top1_agreement": 1.0
+        },
+        "num": {
+          "positions": 51,
+          "finite": true,
+          "max_abs_diff": 0.23865032196044922,
+          "mean_kl": 0.00038607619353570044,
+          "max_kl": 0.009912269189953804,
+          "top1_agreement": 1.0
+        }
+      },
+      "generation": {
+        "new_ids": 69,
+        "raw_ids_head": [
+          101,
+          36,
+          119,
+          121,
+          102,
+          106,
+          109,
+          105,
+          112,
+          104,
+          36,
+          115,
+          106,
+          36,
+          114,
+          101,
+          120,
+          121,
+          118,
+          101,
+          112,
+          36,
+          112,
+          101,
+          114,
+          107,
+          121,
+          101,
+          107,
+          105,
+          36,
+          116,
+          118,
+          115,
+          103,
+          105,
+          119,
+          119,
+          109,
+          114,
+          107,
+          36,
+          120,
+          108,
+          101,
+          120,
+          36,
+          106,
+          115,
+          103,
+          121,
+          119,
+          105,
+          119,
+          36,
+          115,
+          114,
+          36,
+          120,
+          108,
+          105,
+          36,
+          104,
+          105,
+          122,
+          105,
+          112,
+          115,
+          116
+        ],
+        "text": "a subfield of natural language processing that focuses on the develop",
+        "text_no_skip": "a subfield of natural language processing that focuses on the develop",
+        "new_bytes": 69
+      },
+      "nonfinite_modules": [],
+      "ok": true,
+      "gen_secs": {
+        "median": 1.426,
+        "all": [
+          1.504,
+          1.424,
+          1.426
+        ]
+      },
+      "bytes_per_sec": 48.4,
+      "peak_gb": 2.98
+    },
+    "fp16": {
+      "dtype": "fp16",
+      "device": "cuda",
+      "load_secs": 6.58,
+      "param_dtype": "torch.float16",
+      "logits_vs_ref": {
+        "en": {
+          "positions": 110,
+          "finite": true,
+          "max_abs_diff": 0.033399105072021484,
+          "mean_kl": 1.3611644362754305e-06,
+          "max_kl": 1.658944529481232e-05,
+          "top1_agreement": 1.0
+        },
+        "pl": {
+          "positions": 98,
+          "finite": true,
+          "max_abs_diff": 0.026204675436019897,
+          "mean_kl": 4.679749508795794e-06,
+          "max_kl": 3.412058867979795e-05,
+          "top1_agreement": 1.0
+        },
+        "code": {
+          "positions": 64,
+          "finite": true,
+          "max_abs_diff": 0.02184009552001953,
+          "mean_kl": 1.2516117067207233e-06,
+          "max_kl": 1.3427277735900134e-05,
+          "top1_agreement": 1.0
+        },
+        "num": {
+          "positions": 51,
+          "finite": true,
+          "max_abs_diff": 0.026900172233581543,
+          "mean_kl": 4.200319835945265e-06,
+          "max_kl": 2.177385613322258e-05,
+          "top1_agreement": 1.0
+        }
+      },
+      "generation": {
+        "new_ids": 69,
+        "raw_ids_head": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "text": "",
+        "text_no_skip": "<pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad><pad>",
+        "new_bytes": 0
+      },
+      "nonfinite_modules": [
+        {
+          "module": "model.local_decoder.layers.0.xlstm.mlstm_backend",
+          "call_index": 304,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            16,
+            21,
+            128
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.0.xlstm.multihead_norm",
+          "call_index": 305,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.0.xlstm.out_proj",
+          "call_index": 307,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.0.xlstm",
+          "call_index": 308,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.0.pre_feedforward_layernorm",
+          "call_index": 309,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.0.mlp.gate_proj",
+          "call_index": 310,
+          "n_nan": 59136,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2816
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.0.mlp.act_fn",
+          "call_index": 311,
+          "n_nan": 59136,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2816
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.0.mlp.up_proj",
+          "call_index": 312,
+          "n_nan": 59136,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2816
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.0.mlp.down_proj",
+          "call_index": 313,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.0.mlp",
+          "call_index": 314,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.0",
+          "call_index": 315,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.pre_xlstm_layernorm",
+          "call_index": 316,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.xlstm.q",
+          "call_index": 317,
+          "n_nan": 21504,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            1024
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.xlstm.k",
+          "call_index": 318,
+          "n_nan": 21504,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            1024
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.xlstm.v",
+          "call_index": 319,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.xlstm.ogate_preact",
+          "call_index": 320,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.xlstm.igate_preact",
+          "call_index": 321,
+          "n_nan": 336,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            16
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.xlstm.fgate_preact",
+          "call_index": 322,
+          "n_nan": 336,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            16
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.xlstm.mlstm_backend",
+          "call_index": 323,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            16,
+            21,
+            128
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.xlstm.multihead_norm",
+          "call_index": 324,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.xlstm.ogate_act_fn",
+          "call_index": 325,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.xlstm.out_proj",
+          "call_index": 326,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.xlstm",
+          "call_index": 327,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.pre_feedforward_layernorm",
+          "call_index": 328,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.mlp.gate_proj",
+          "call_index": 329,
+          "n_nan": 59136,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2816
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.mlp.act_fn",
+          "call_index": 330,
+          "n_nan": 59136,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2816
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.mlp.up_proj",
+          "call_index": 331,
+          "n_nan": 59136,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2816
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.mlp.down_proj",
+          "call_index": 332,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1.mlp",
+          "call_index": 333,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        },
+        {
+          "module": "model.local_decoder.layers.1",
+          "call_index": 334,
+          "n_nan": 43008,
+          "n_inf": 0,
+          "finite_absmax": null,
+          "shape": [
+            1,
+            21,
+            2048
+          ]
+        }
+      ],
+      "ok": false,
+      "gen_secs": {
+        "median": 1.007,
+        "all": [
+          0.938,
+          1.011,
+          1.007
+        ]
+      },
+      "bytes_per_sec": 0.0,
+      "peak_gb": 2.98
+    }
+  }
+}

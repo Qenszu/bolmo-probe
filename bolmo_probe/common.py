@@ -1,6 +1,7 @@
 """Wspólne narzędzia: ładowanie modelu/tokenizera, sprzątanie pamięci, zapis wyników."""
 import gc
 import json
+import os
 import platform
 import subprocess
 import time
@@ -8,7 +9,14 @@ from datetime import datetime
 from pathlib import Path
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+
+# Pakiet `xlstm` przy imporcie wymaga CUDA_HOME (dla kerneli sLSTM, których Bolmo nie używa).
+# Bez zainstalowanego CUDA Toolkit wystarczy wskazać katalog torcha.
+if "CUDA_HOME" not in os.environ and "CUDA_PATH" not in os.environ:
+    os.environ["CUDA_HOME"] = os.path.dirname(torch.__file__)
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+
+from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
 
 MODEL_ID = "allenai/Bolmo-1B"
 DTYPES = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}
@@ -21,9 +29,17 @@ def load_tokenizer(model_id: str = MODEL_ID):
 
 
 def load_model(dtype: str, device: str, model_id: str = MODEL_ID):
-    model = AutoModelForCausalLM.from_pretrained(
-        model_id, torch_dtype=DTYPES[dtype], trust_remote_code=True
-    )
+    # Bolmo wybiera backend mLSTM (Triton vs natywny PyTorch) wg torch.cuda.is_available(),
+    # a nie wg urządzenia modelu. Dla CPU udajemy brak CUDA na czas konstrukcji modelu.
+    orig = torch.cuda.is_available
+    if not device.startswith("cuda"):
+        torch.cuda.is_available = lambda: False
+    try:
+        model = AutoModelForCausalLM.from_pretrained(
+            model_id, dtype=DTYPES[dtype], trust_remote_code=True
+        )
+    finally:
+        torch.cuda.is_available = orig
     return model.to(device).eval()
 
 
