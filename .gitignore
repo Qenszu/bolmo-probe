@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Modele / cache HF - nigdy do repo
+hf_cache/
+models/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Duże surowe wyniki (trzymać na Drive); do repo tylko podsumowania
+results/raw/
+
+# Sekrety
+.env
+*.token
+
+# System
+.DS_Store
+Thumbs.db

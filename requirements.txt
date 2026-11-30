@@ -1,0 +1,6 @@
+# torch jest preinstalowany w Colabie - nie przypinamy wersji, żeby nie psuć CUDA
+transformers>=4.45
+accelerate
+numpy
+pandas
+matplotlib
