@@ -43,6 +43,24 @@ def load_model(dtype: str, device: str, model_id: str = MODEL_ID):
     return model.to(device).eval()
 
 
+FGATE_CLAMP = -1e4
+
+
+def apply_fp16_fix(model):
+    """Przycina preaktywację bramki zapominania mLSTM przed jądrem.
+
+    Kod Bolmo ustawia ją na -100_000 w generate(); w fp16 to -inf -> NaN.
+    sigmoid(-1e4) == 0, więc semantyka "zapomnij wszystko" zostaje zachowana.
+    Zwraca uchwyty hooków (h.remove() cofa poprawkę).
+    """
+    def pre(_m, args, kwargs):
+        if kwargs.get("f") is not None:
+            kwargs["f"] = kwargs["f"].clamp(min=FGATE_CLAMP)
+        return args, kwargs
+    return [m.register_forward_pre_hook(pre, with_kwargs=True)
+            for n, m in model.named_modules() if n.endswith("xlstm.mlstm_backend")]
+
+
 def free():
     """Czyści pamięć po wcześniejszym `del model` u wywołującego."""
     gc.collect()

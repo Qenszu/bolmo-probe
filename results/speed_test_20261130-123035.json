@@ -1,0 +1,204 @@
+{
+  "experiment": "speed_test",
+  "model": "allenai/Bolmo-1B",
+  "env": {
+    "timestamp": "2026-11-30T12:30:35",
+    "python": "3.13.12",
+    "torch": "2.11.0+cu128",
+    "device": "cuda",
+    "transformers": "5.24.1",
+    "gpu": "Quadro RTX 3000",
+    "gpu_mem_gb": 6.44,
+    "compute_capability": "7.5",
+    "bf16_supported": true,
+    "git_commit": "cc1d250"
+  },
+  "args": {
+    "variants": [
+      "bf16",
+      "fp16_fix"
+    ],
+    "lengths": [
+      64,
+      256,
+      1024,
+      2048
+    ],
+    "new_tokens": 128,
+    "repeats": 3
+  },
+  "results": {
+    "bf16": {
+      "variant": "bf16",
+      "dtype": "bf16",
+      "per_length": {
+        "64": {
+          "prompt_ids": 65,
+          "prefill_s": 0.1426,
+          "generate_s": 2.6835,
+          "new_bytes": 127,
+          "decode_bytes_per_s": 49.98,
+          "prefill_bytes_per_s": 455.7,
+          "prefill_all": [
+            0.1341,
+            0.1537,
+            0.1426
+          ],
+          "generate_all": [
+            2.6918,
+            2.6835,
+            2.5431
+          ],
+          "text_head": " comparing the probabilities of the sequences of symbols in the text with the pr"
+        },
+        "256": {
+          "prompt_ids": 257,
+          "prefill_s": 0.1902,
+          "generate_s": 2.7804,
+          "new_bytes": 127,
+          "decode_bytes_per_s": 49.03,
+          "prefill_bytes_per_s": 1351.4,
+          "prefill_all": [
+            0.1544,
+            0.1902,
+            0.1947
+          ],
+          "generate_all": [
+            2.7804,
+            2.7702,
+            2.8174
+          ],
+          "text_head": "s are also possible, where the model is trained on subword tokens and then fine-"
+        },
+        "1024": {
+          "prompt_ids": 1025,
+          "prefill_s": 0.446,
+          "generate_s": 2.994,
+          "new_bytes": 127,
+          "decode_bytes_per_s": 49.84,
+          "prefill_bytes_per_s": 2298.2,
+          "prefill_all": [
+            0.4301,
+            0.4475,
+            0.446
+          ],
+          "generate_all": [
+            2.8884,
+            2.994,
+            3.0519
+          ],
+          "text_head": "itectures group bytes into patches so that a large global model runs only once p"
+        },
+        "2048": {
+          "prompt_ids": 2049,
+          "prefill_s": 0.8593,
+          "generate_s": 3.3823,
+          "new_bytes": 127,
+          "decode_bytes_per_s": 50.34,
+          "prefill_bytes_per_s": 2384.5,
+          "prefill_all": [
+            0.8429,
+            0.8595,
+            0.8593
+          ],
+          "generate_all": [
+            3.3823,
+            3.4078,
+            3.3785
+          ],
+          "text_head": "8 bytes instead of subword tokens, which removes the need for a fixed vocabulary"
+        }
+      },
+      "peak_gb": 3.15
+    },
+    "fp16_fix": {
+      "variant": "fp16_fix",
+      "dtype": "fp16",
+      "per_length": {
+        "64": {
+          "prompt_ids": 65,
+          "prefill_s": 0.059,
+          "generate_s": 2.3955,
+          "new_bytes": 127,
+          "decode_bytes_per_s": 54.35,
+          "prefill_bytes_per_s": 1101.7,
+          "prefill_all": [
+            0.059,
+            0.0591,
+            0.0581
+          ],
+          "generate_all": [
+            2.4906,
+            2.3955,
+            2.3941
+          ],
+          "text_head": " comparing the probabilities of the sequences of symbols in the text with the pr"
+        },
+        "256": {
+          "prompt_ids": 257,
+          "prefill_s": 0.0748,
+          "generate_s": 2.6655,
+          "new_bytes": 127,
+          "decode_bytes_per_s": 49.02,
+          "prefill_bytes_per_s": 3435.3,
+          "prefill_all": [
+            0.078,
+            0.0748,
+            0.0701
+          ],
+          "generate_all": [
+            2.6655,
+            3.0918,
+            2.6171
+          ],
+          "text_head": "s are also possible, where the model is trained on subword tokens and then fine-"
+        },
+        "1024": {
+          "prompt_ids": 1025,
+          "prefill_s": 0.1196,
+          "generate_s": 2.4389,
+          "new_bytes": 127,
+          "decode_bytes_per_s": 54.76,
+          "prefill_bytes_per_s": 8572.8,
+          "prefill_all": [
+            0.1157,
+            0.1211,
+            0.1196
+          ],
+          "generate_all": [
+            2.4596,
+            2.4275,
+            2.4389
+          ],
+          "text_head": "itectures group bytes into patches so that a large global model runs only once p"
+        },
+        "2048": {
+          "prompt_ids": 2049,
+          "prefill_s": 0.2156,
+          "generate_s": 2.596,
+          "new_bytes": 127,
+          "decode_bytes_per_s": 53.35,
+          "prefill_bytes_per_s": 9503.9,
+          "prefill_all": [
+            0.2107,
+            0.2173,
+            0.2156
+          ],
+          "generate_all": [
+            2.6119,
+            2.596,
+            2.5678
+          ],
+          "text_head": "8 bytes instead of subword tokens, which removes the need for a fixed vocabulary"
+        }
+      },
+      "peak_gb": 3.15
+    },
+    "text_match_fp16fix_vs_bf16": {
+      "64": true,
+      "256": true,
+      "1024": true,
+      "2048": true
+    }
+  }
+}
