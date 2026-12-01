@@ -2,7 +2,7 @@
 
 Empiryczna analiza bajtowego modelu językowego **Bolmo-1B** (Ai2,
 [arXiv 2512.15586](https://arxiv.org/abs/2512.15586)): precyzja numeryczna,
-segmentacja na patche, wydajność i odporność — czyli to, czego paper nie mierzy.
+segmentacja na patche, wydajność i odporność - czyli to, czego paper nie mierzy.
 
 
 ## Uruchomienie w Colabie
