@@ -4,21 +4,12 @@ Empiryczna analiza bajtowego modelu językowego **Bolmo-1B** (Ai2,
 [arXiv 2512.15586](https://arxiv.org/abs/2512.15586)): precyzja numeryczna,
 segmentacja na patche, wydajność i odporność — czyli to, czego paper nie mierzy.
 
-## Struktura
-
-```
-bolmo_probe/        wspólny kod (ładowanie modelu, zapis wyników)
-experiments/        skrypty eksperymentów, każdy zapisuje JSON do results/
-results/            podsumowania wyników (małe pliki, commitowane)
-colab_runner.ipynb  notebook do uruchamiania eksperymentów w Colabie
-```
 
 ## Uruchomienie w Colabie
 
-1. W Colabie: 🔑 **Secrets** → dodaj `GH_TOKEN` (fine-grained token tylko do tego repo,
-   uprawnienie *Contents: read & write*). Nigdy nie wklejaj tokena do kodu.
-2. Otwórz `colab_runner.ipynb`, wybierz runtime GPU, uruchom komórki.
-3. Wyniki trafiają do `results/` i są pushowane z powrotem do repo.
+1. W Colabie: **Secrets** → dodaj `GH_TOKEN` 
+2. Otwórz `colab_runner.ipynb`
+3. Wyniki trafiają do `results/` 
 
 ## Lokalnie
 
